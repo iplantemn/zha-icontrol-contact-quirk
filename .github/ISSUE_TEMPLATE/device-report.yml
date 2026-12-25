@@ -1,0 +1,53 @@
+name: Device report
+description: Tell us how the quirk did with your sensor, whether it worked or not.
+title: "Device report: "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model on the label
+      placeholder: SMCDW02-Z
+    validations:
+      required: true
+  - type: input
+    id: type_firmware
+    attributes:
+      label: iControl type and firmware from the log
+      description: The "<model> firmware x.y.z" line, or the "device type 0x.. is not a known contact sensor" warning. Leave blank if neither appears.
+      placeholder: SMCDW02-Z firmware 4.0.1
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: radio
+    attributes:
+      label: Radio / coordinator
+      placeholder: Silicon Labs, EZSP
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Paired and works
+        - Pairs but something is wrong
+        - Still drops
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: Only the zhaquirks.smc_icontrol lines. Mask the IEEE address and leave out raw radio frames, which contain the serial number.
+      render: text
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Before submitting
+      options:
+        - label: I masked the IEEE address and included no raw radio frames or serial number.
+          required: true

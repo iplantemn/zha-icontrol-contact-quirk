@@ -1,0 +1,11 @@
+zha-icontrol-contact-quirk
+Modifications copyright 2026 iplantemn
+
+The quirk and tests are adapted from visonic-icontrol-quirk by ScanuNicco,
+licensed under the Apache License, Version 2.0:
+https://github.com/ScanuNicco/visonic-icontrol-quirk
+
+Comcast's zilker-sdk was used as the protocol reference, licensed under the
+Apache License, Version 2.0:
+https://github.com/rdkcentral/zilker-sdk
+Copyright 2021 Comcast Cable Communications Management, LLC
