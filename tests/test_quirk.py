@@ -269,6 +269,42 @@ async def test_serial_number_is_not_logged(caplog):
     assert status(1).hex(" ") in log
 
 
+async def test_standard_frames_are_passed_on():
+    """A normal IAS Zone notification is not mistaken for an iControl message."""
+    device = resolve()
+    listener = MagicMock()
+    device.endpoints[1].ias_zone.add_listener(listener)
+
+    # Cluster command 0x00 (status change notification), no manufacturer code
+    receive(device, bytes.fromhex("09 01 00 01 00 00 00 00 00"))
+    await asyncio.sleep(0.05)
+
+    listener.cluster_command.assert_called_once()
+    assert listener.cluster_command.call_args.args[1] == 0x00
+    # Only the standard default response goes out, nothing from the iControl handshake
+    assert sent(device) == [bytes.fromhex("10 01 0b 00 00")]
+
+
+async def test_zero_voltage_keeps_last_battery_reading():
+    device = resolve()
+    power = device.endpoints[1].power
+    send(device, 4, status(0, mv=2940))
+    send(device, 4, status(1, mv=0))
+    assert device.endpoints[1].ias_zone.get("zone_status") == 1
+    assert power.get("battery_voltage") == 29
+    assert power.get("battery_percentage_remaining") == 187
+
+
+async def test_repeated_announce_is_answered_once():
+    """The sensor may rejoin before the first reply is due."""
+    device = resolve()
+    send(device, 1, b"", fc=0x14)
+    await asyncio.sleep(0.2)
+    send(device, 1, b"", fc=0x14)
+    await asyncio.sleep(1)
+    assert sent_commands(device) == [0x02]
+
+
 async def test_bad_frames_are_harmless():
     device = resolve()
     for cmd in (1, 3, 4, 5, 0x0F, 0x40):

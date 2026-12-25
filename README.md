@@ -1,5 +1,9 @@
 # ZHA quirk for SMC / iControl contact sensors (SMCDW02-Z, Xfinity Home)
 
+[![Tests](https://github.com/iplantemn/zha-icontrol-contact-quirk/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/iplantemn/zha-icontrol-contact-quirk/actions/workflows/test.yml)
+[![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/iplantemn/zha-icontrol-contact-quirk/actions/workflows/test.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **Experimental.** Tested on one sensor.
 
 ## What it fixes
@@ -93,6 +97,8 @@ Python 3.14:
 pip install -r requirements-test.txt
 pytest
 ```
+
+For coverage, add `--cov=custom_quirks --cov-branch`. CI fails if it falls below 100% (lines and branches).
 
 The tests use a simulated radio, so they can't show that a real sensor accepts the handshake. If you try one, please open a device report.
 
